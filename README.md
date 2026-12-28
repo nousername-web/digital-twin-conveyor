@@ -1,6 +1,6 @@
 # Jumeau numérique intelligent — Conveyor 2 drive
 
-Projet d'expertise — ENSAM Casablanca, Département Génie Électrique (MSEI 3e année, option SIC).
+Projet d'expertise.
 
 ## Structure du dépôt
 
