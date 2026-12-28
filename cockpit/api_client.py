@@ -122,8 +122,8 @@ class RealApiClient:
         try:
             response = self._http.get(f"{self.base_url}/api/v1/health", timeout=2.0)
             data = response.json()
-            if response.status_code == 200 and isinstance(data, dict) and data.get("status") == "ok":
-                return True, f"{data.get('service', 'service')} v{data.get('version', '?')}"
+            if response.status_code == 200 and isinstance(data, dict) and str(data.get("status", "")).lower() in ("ok", "healthy"):
+                return True, f"{data.get('service', 'diagnostic-ai')} v{data.get('version', '1.0')}"
             return False, f"réponse inattendue (HTTP {response.status_code})"
         except (requests.RequestException, ValueError):
             return False, "injoignable"

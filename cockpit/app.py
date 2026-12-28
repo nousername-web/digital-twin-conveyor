@@ -296,6 +296,14 @@ def render_diagnostic(outcome: DiagnosticOutcome, stale_note: str | None) -> Non
         ("Fenêtre analysée", f"{fmt_utc(d.data_window.start)} → {fmt_utc(d.data_window.end)}"),
         ("Couverture des données", fmt_value(d.data_quality.overall_coverage_pct, "%", 1)),
     ]), unsafe_allow_html=True)
+    if d.data_quality.sufficient_for_diagnosis is False:
+        st.markdown(alert_html("Qualité des données insuffisante",
+                               "Le backend indique que la qualité des données est insuffisante pour un diagnostic fiable.",
+                               WARN), unsafe_allow_html=True)
+    if d.data_quality.data_is_fresh is False:
+        st.markdown(alert_html("Données non récentes",
+                               "Les mesures analysées dans InfluxDB ne sont plus fraîches.",
+                               WARN), unsafe_allow_html=True)
     for warning in d.data_quality.warnings:
         st.markdown(alert_html("Qualité des données", warning, WARN), unsafe_allow_html=True)
 

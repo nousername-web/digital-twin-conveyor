@@ -51,6 +51,9 @@ class DataWindow(BaseModel):
 class DataQuality(BaseModel):
     overall_coverage_pct: Optional[float] = None
     warnings: List[str] = Field(default_factory=list)
+    sufficient_for_diagnosis: Optional[bool] = None
+    data_is_fresh: Optional[bool] = None
+    data_age_seconds: Optional[float] = None
 
 
 class Diagnostic(BaseModel):
