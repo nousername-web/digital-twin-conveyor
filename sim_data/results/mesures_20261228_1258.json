@@ -1,0 +1,51 @@
+{
+  "mqtt": {
+    "flux": {
+      "messages_recus": 299,
+      "messages_attendus": 299,
+      "perte_pct": 0.0,
+      "ecart_moyen_s": 1.001,
+      "ecart_max_s": 1.006
+    },
+    "latence_ms": {
+      "moyenne": 1.76,
+      "p95": 2.65,
+      "max": 4.73
+    },
+    "detection": [
+      {
+        "panne": "S2",
+        "debut_s": 30,
+        "signal": "motor_temp",
+        "seuil": 2.753,
+        "delai_detection_s": 31,
+        "ecart_max": 18.45
+      },
+      {
+        "panne": "S2",
+        "debut_s": 30,
+        "signal": "vibration_rms",
+        "seuil": 0.241,
+        "delai_detection_s": null,
+        "ecart_max": 0.26
+      },
+      {
+        "panne": "S2",
+        "debut_s": 30,
+        "signal": "motor_current",
+        "seuil": 0.226,
+        "delai_detection_s": null,
+        "ecart_max": 0.28
+      },
+      {
+        "panne": "S2",
+        "debut_s": 30,
+        "signal": "throughput",
+        "seuil": 6.008,
+        "delai_detection_s": null,
+        "ecart_max": 5.44
+      }
+    ]
+  },
+  "influx_points": 299
+}

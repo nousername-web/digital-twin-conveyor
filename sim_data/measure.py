@@ -6,15 +6,15 @@ Lance Docker, le bridge et le simulateur, ecoute MQTT pendant N secondes, puis c
   3. le delai entre le debut d'une panne et le moment ou elle est visible dans les donnees,
   4. la coherence MQTT <-> InfluxDB (aucun message perdu par le bridge ?).
 
-Usage : python measure.py --scenario scenarios/quick_test.json --duration 200
+Usage : python measure.py --scenario-id S1 --duration 300
 """
 import argparse, json, statistics as st, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import config
 
-SIGNALS = ["motor_temp_c", "vibration_mm_s", "motor_current_a", "throughput_bpm"]
-T_TEL, T_EV = "factory/line1/conveyor1/telemetry", "factory/line1/events/fault"
+SIGNALS = ["motor_temp", "vibration_rms", "motor_current", "throughput"]
+T_TEL = "plant/line1/conveyor2/drive/telemetry"
 
 
 def pct(vals, p):
@@ -81,7 +81,7 @@ def influx_count(t0, t1):
         c = InfluxDBClient(url=config.INFLUX_URL, token=config.INFLUX_TOKEN, org=config.INFLUX_ORG)
         f = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
         q = (f'from(bucket:"{config.INFLUX_BUCKET}") |> range(start: {f(t0)}, stop: {f(t1)}) '
-             f'|> filter(fn:(r)=> r._measurement=="conveyor" and r._field=="vibration_mm_s") |> count()')
+             f'|> filter(fn:(r)=> r._measurement=="conveyor_telemetry" and r._field=="vibration_rms") |> count()')
         return sum(rec.get_value() for t in c.query_api().query(q) for rec in t.records)
     except Exception as e:
         print("Comptage InfluxDB impossible :", e)
@@ -99,7 +99,7 @@ def wait_influx():
 
 
 def markdown(res, scenario, duration, n_influx):
-    L = [f"# Mesures du bloc A ({scenario}, {duration} s)", "",
+    L = [f"# Mesures du bloc A (scenario {scenario}, {duration} s)", "",
          "## Fiabilite du flux", "", "| Mesure | Valeur |", "|---|---|"]
     f = res["flux"]
     L += [f"| Messages recus / attendus | {f['messages_recus']} / {f['messages_attendus']} |",
@@ -124,8 +124,10 @@ def markdown(res, scenario, duration, n_influx):
 def main():
     import paho.mqtt.client as mqtt
     p = argparse.ArgumentParser()
-    p.add_argument("--scenario", default="scenarios/quick_test.json")
-    p.add_argument("--duration", type=int, default=200, help="duree de mesure en secondes")
+    p.add_argument("--scenario-id", default="S1", choices=["S0", "S1", "S2", "S3"])
+    p.add_argument("--onset", type=float, default=30)
+    p.add_argument("--ramp", type=float, default=180)
+    p.add_argument("--duration", type=int, default=300, help="duree de mesure en secondes")
     a = p.parse_args()
 
     print("1/4 Docker...")
@@ -136,16 +138,13 @@ def main():
     rows, events = [], []
 
     def on_connect(c, u, fl, rc, pr=None):
-        c.subscribe([(T_TEL, 0), (T_EV, 1)])
+        c.subscribe(T_TEL, qos=1)
 
     def on_message(c, u, msg):
         now = datetime.now(timezone.utc)
         d = json.loads(msg.payload)
-        if msg.topic == T_EV:
-            events.append(d)
-            return
-        sent = datetime.fromisoformat(d["ts"])
-        rows.append({"sim_t": d["sim_time_s"], "recv": now.timestamp(),
+        sent = datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00"))
+        rows.append({"sim_t": d["seq"], "recv": now.timestamp(),
                      "lat_ms": (now - sent).total_seconds() * 1000,
                      "v": {s: d[s] for s in SIGNALS}})
 
@@ -158,7 +157,8 @@ def main():
     bridge = subprocess.Popen([sys.executable, "bridge_influx.py"], stdout=subprocess.DEVNULL)
     time.sleep(3)
     t0 = datetime.now(timezone.utc) - timedelta(seconds=1)
-    sim = subprocess.Popen([sys.executable, "simulator.py", "--scenario", a.scenario],
+    sim = subprocess.Popen([sys.executable, "simulator.py", "--scenario-id", a.scenario_id,
+                            "--onset", str(a.onset), "--ramp", str(a.ramp), "--seed", "42"],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     print(f"3/4 Mesure pendant {a.duration} s (ne ferme pas le terminal)...")
@@ -178,9 +178,11 @@ def main():
     if len(rows) < 20:
         sys.exit("Trop peu de donnees recues. Verifie Docker et relance.")
     print("4/4 Calcul des resultats...")
+    # verite terrain : la panne commence a onset_delay_s (temps = numero de message, 1 Hz)
+    events = [] if a.scenario_id == "S0" else [{"fault": a.scenario_id, "sim_time_s": a.onset}]
     res = analyze(rows, events)
     n_influx = influx_count(t0, t1)
-    md = markdown(res, a.scenario, a.duration, n_influx)
+    md = markdown(res, a.scenario_id, a.duration, n_influx)
     stamp = datetime.now().strftime("%Y%m%d_%H%M")
     Path("results").mkdir(exist_ok=True)
     Path(f"results/mesures_{stamp}.md").write_text(md, encoding="utf-8")

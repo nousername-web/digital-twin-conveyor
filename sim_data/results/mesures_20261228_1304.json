@@ -1,0 +1,18 @@
+{
+  "mqtt": {
+    "flux": {
+      "messages_recus": 297,
+      "messages_attendus": 297,
+      "perte_pct": 0.0,
+      "ecart_moyen_s": 1.008,
+      "ecart_max_s": 1.607
+    },
+    "latence_ms": {
+      "moyenne": 2.27,
+      "p95": 2.72,
+      "max": 126.12
+    },
+    "detection": []
+  },
+  "influx_points": 297
+}

@@ -12,7 +12,7 @@ services:
       DOCKER_INFLUXDB_INIT_USERNAME: admin
       DOCKER_INFLUXDB_INIT_PASSWORD: adminadmin
       DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-twin}
-      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-process}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-digital_twin}
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
     volumes: ["influx-data:/var/lib/influxdb2"]
     restart: unless-stopped
@@ -20,6 +20,11 @@ services:
     image: grafana/grafana:10.4.0
     ports: ["3000:3000"]
     depends_on: [influxdb]
+    environment:
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
     restart: unless-stopped
 volumes:
   influx-data:
