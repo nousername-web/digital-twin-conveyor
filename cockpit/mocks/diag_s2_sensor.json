@@ -1,0 +1,24 @@
+{
+  "asset_id": "conveyor2_drive",
+  "generated_at": "2026-11-09T10:35:12.000Z",
+  "status": "WARNING",
+  "diagnosis": {
+    "likely_cause": "Possible temperature sensor drift",
+    "explanation": "Only the measured motor temperature drifts upward. Vibration, motor current, belt speed and throughput stay at baseline, so the measurement itself should be questioned before concluding to a motor fault.",
+    "confidence": "MEDIUM"
+  },
+  "evidence": [
+    {"signal": "motor_temp", "observation": "Steady upward drift of the measured value", "latest_value": 68.0, "unit": "°C", "baseline": 55.0},
+    {"signal": "vibration_rms", "observation": "Stable near baseline", "latest_value": 1.8, "unit": "mm/s RMS", "baseline": 1.8},
+    {"signal": "motor_current", "observation": "Stable near baseline", "latest_value": 4.5, "unit": "A", "baseline": 4.5}
+  ],
+  "recommended_actions": [
+    "Verify the temperature sensor and its wiring",
+    "Compare with an independent temperature measurement"
+  ],
+  "references": [
+    {"source_title": "Sensor Verification Procedure", "source_section": "Temperature sensor check", "page": 3, "chunk_id": "chunk-014", "procedure_id": "PROC-SNS-01"}
+  ],
+  "data_window": {"start": "2026-11-09T10:30:12.000Z", "end": "2026-11-09T10:35:12.000Z"},
+  "data_quality": {"overall_coverage_pct": 100.0, "warnings": []}
+}

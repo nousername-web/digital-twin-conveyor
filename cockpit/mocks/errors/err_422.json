@@ -1,0 +1,1 @@
+{"code": "INSUFFICIENT_DATA", "message": "Not enough valid data in the window.", "request_id": "req-mock-0422", "data_quality": {"overall_coverage_pct": 41.0, "warnings": ["motor_temp: coverage below the minimum required"]}}

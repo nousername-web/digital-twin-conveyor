@@ -1,0 +1,27 @@
+{
+  "asset_id": "conveyor2_drive",
+  "generated_at": "2026-11-09T10:35:12.000Z",
+  "status": "WARNING",
+  "diagnosis": {
+    "likely_cause": "Possible bearing deterioration",
+    "explanation": "Vibration and motor temperature increase progressively and motor current rises slightly, while belt speed stays near baseline. This combination is consistent with bearing wear.",
+    "confidence": "MEDIUM"
+  },
+  "evidence": [
+    {"signal": "vibration_rms", "observation": "Progressive increase over the diagnostic window", "latest_value": 3.1, "unit": "mm/s RMS", "baseline": 1.8},
+    {"signal": "motor_temp", "observation": "Slow upward trend", "latest_value": 62.4, "unit": "°C", "baseline": 55.0},
+    {"signal": "motor_current", "observation": "Slight increase", "latest_value": 4.7, "unit": "A", "baseline": 4.5},
+    {"signal": "belt_speed", "observation": "Stable near baseline", "latest_value": 0.5, "unit": "m/s", "baseline": 0.5}
+  ],
+  "recommended_actions": [
+    "Inspect bearing condition",
+    "Verify lubrication condition",
+    "Schedule a bearing inspection following the bearing procedure"
+  ],
+  "references": [
+    {"source_title": "Bearing Maintenance Guide", "source_section": "Condition Monitoring", "page": 12, "chunk_id": "chunk-001", "procedure_id": "PROC-BRG-01"},
+    {"source_title": "Troubleshooting Guide", "source_section": "Vibration symptoms", "page": 5, "chunk_id": "chunk-007"}
+  ],
+  "data_window": {"start": "2026-11-09T10:30:12.000Z", "end": "2026-11-09T10:35:12.000Z"},
+  "data_quality": {"overall_coverage_pct": 100.0, "warnings": []}
+}

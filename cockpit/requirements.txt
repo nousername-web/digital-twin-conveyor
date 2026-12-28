@@ -1,0 +1,8 @@
+streamlit>=1.50
+paho-mqtt>=2.0
+plotly>=5.20
+pydantic>=2.5
+requests>=2.31
+python-dotenv>=1.0
+pandas>=2.0
+pytest>=8.0

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-09T10:32:05.000Z",
+  "seq": 1842,
+  "asset_id": "conveyor2_drive",
+  "scenario_id": "S1",
+  "motor_temp": 62.4,
+  "vibration_rms": 3.1,
+  "motor_current": 4.7,
+  "belt_speed": 0.50,
+  "throughput": 119,
+  "units": {
+    "motor_temp": "°C",
+    "vibration_rms": "mm/s RMS",
+    "motor_current": "A",
+    "belt_speed": "m/s",
+    "throughput": "units/min"
+  }
+}

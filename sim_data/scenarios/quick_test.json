@@ -1,0 +1,9 @@
+{
+  "name": "Test rapide (2 pannes a la suite)",
+  "seed": 7,
+  "events": [
+    {"at_s": 20, "fault": "misalignment", "ramp_s": 40},
+    {"at_s": 90, "fault": "none"},
+    {"at_s": 120, "fault": "overheat", "ramp_s": 60}
+  ]
+}

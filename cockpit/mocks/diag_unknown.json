@@ -1,0 +1,15 @@
+{
+  "asset_id": "conveyor2_drive",
+  "generated_at": "2026-11-09T10:35:12.000Z",
+  "status": "UNKNOWN",
+  "diagnosis": {
+    "likely_cause": "Insufficient or contradictory evidence",
+    "explanation": "The available data do not support a defensible conclusion.",
+    "confidence": "LOW"
+  },
+  "evidence": [],
+  "recommended_actions": ["Check telemetry availability and sensor connections"],
+  "references": [],
+  "data_window": {"start": "2026-11-09T10:30:12.000Z", "end": "2026-11-09T10:35:12.000Z"},
+  "data_quality": {"overall_coverage_pct": 62.5, "warnings": ["motor_temp: coverage below the minimum required"]}
+}
