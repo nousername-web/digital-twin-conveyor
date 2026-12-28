@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "chunk_id": "DOC-002-s1-c1",
+      "content": "This procedure describes how to check whether an abnormal motor_temp reading comes from a faulty or drifting temperature sensor rather than from a real machine problem on the Conveyor 2 drive. It does not cover mechanical faults such as bearing wear (see PROC-BRG-01). All comparisons are made against the normal operating baseline. All numbers in this document are synthetic simulation assumptions, not real measurements or manufacturer limits.",
+      "source_title": "Temperature Sensor Verification Procedure - Conveyor 2 Drive",
+      "source_section": "1. Purpose and scope",
+      "page": null,
+      "relevance_score": 0.636
+    },
+    {
+      "chunk_id": "DOC-001-s2-c1",
+      "content": "Bearing wear pattern: vibration is rising and the motor temperature is creeping up at the same time, while the motor current rises slightly. When vibration and motor temperature both increase together, the likely cause is bearing wear (PROC-BRG-01).\n\nTechnical signature (signals vibration_rms, motor_temp, motor_current):\n- vibration_rms rises progressively above its baseline, with a curve that accelerates slightly. This is the main indicator. At the end of the progression it is about three times its normal value.\n- motor_temp rises slowly, about 12 degrees C above its normal value at the end of the progression (roughly +20 percent).\n- motor_current rises slightly, about 7 percent above its normal value at the end of the progression.\n- belt_speed and throughput stay at their baseline, withi",
+      "source_title": "Bearing Wear Inspection Procedure - Conveyor 2 Drive",
+      "source_section": "2. Symptoms and signal signature",
+      "page": null,
+      "relevance_score": 0.635
+    },
+    {
+      "chunk_id": "DOC-002-s2-c1",
+      "content": "Sensor drift pattern: only the measured motor temperature drifts, and every other signal stays at its normal value. When the temperature reading alone moves, the likely cause is a drifting sensor, not the machine (PROC-SNS-01).\n\nTechnical signature:\n- The measured motor_temp drifts progressively and roughly linearly away from its baseline, about 18 degrees C above its normal value at the end of the drift (roughly +33 percent).\n- All other signals (vibration_rms, motor_current, belt_speed, throughput) stay at their baseline.\n\nThe real motor temperature does not change. The sensor reading is wrong, not the machine.\n\nDistinguishing feature: only the temperature measurement changes. If a second signal also deviates, this is not a sensor problem: apply PROC-BRG-01 instead.",
+      "source_title": "Temperature Sensor Verification Procedure - Conveyor 2 Drive",
+      "source_section": "2. Symptoms and signal signature",
+      "page": null,
+      "relevance_score": 0.613
+    }
+  ]
+}

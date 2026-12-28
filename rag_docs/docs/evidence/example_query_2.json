@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "chunk_id": "DOC-002-s2-c1",
+      "content": "Sensor drift pattern: only the measured motor temperature drifts, and every other signal stays at its normal value. When the temperature reading alone moves, the likely cause is a drifting sensor, not the machine (PROC-SNS-01).\n\nTechnical signature:\n- The measured motor_temp drifts progressively and roughly linearly away from its baseline, about 18 degrees C above its normal value at the end of the drift (roughly +33 percent).\n- All other signals (vibration_rms, motor_current, belt_speed, throughput) stay at their baseline.\n\nThe real motor temperature does not change. The sensor reading is wrong, not the machine.\n\nDistinguishing feature: only the temperature measurement changes. If a second signal also deviates, this is not a sensor problem: apply PROC-BRG-01 instead.",
+      "source_title": "Temperature Sensor Verification Procedure - Conveyor 2 Drive",
+      "source_section": "2. Symptoms and signal signature",
+      "page": null,
+      "relevance_score": 0.52
+    },
+    {
+      "chunk_id": "DOC-001-s2-c1",
+      "content": "Bearing wear pattern: vibration is rising and the motor temperature is creeping up at the same time, while the motor current rises slightly. When vibration and motor temperature both increase together, the likely cause is bearing wear (PROC-BRG-01).\n\nTechnical signature (signals vibration_rms, motor_temp, motor_current):\n- vibration_rms rises progressively above its baseline, with a curve that accelerates slightly. This is the main indicator. At the end of the progression it is about three times its normal value.\n- motor_temp rises slowly, about 12 degrees C above its normal value at the end of the progression (roughly +20 percent).\n- motor_current rises slightly, about 7 percent above its normal value at the end of the progression.\n- belt_speed and throughput stay at their baseline, withi",
+      "source_title": "Bearing Wear Inspection Procedure - Conveyor 2 Drive",
+      "source_section": "2. Symptoms and signal signature",
+      "page": null,
+      "relevance_score": 0.489
+    },
+    {
+      "chunk_id": "DOC-004-s4-c1",
+      "content": "End-of-progression values used for the simulated faults (synthetic):\n- Bearing wear: vibration_rms from 1.8 to about 5.4 mm/s RMS (about three times normal); motor_temp from 55 to about 67 degrees C (+12); motor_current from 4.5 to about 4.8 A (+7 percent); belt_speed and throughput unchanged.\n- Temperature sensor drift: measured motor_temp from 55 to about 73 degrees C (+18); all other signals unchanged; the real motor temperature does not change.\n\nDetailed severity levels are given in PROC-BRG-01 and PROC-SNS-01. No absolute alarm limits are defined;\nDetailed severity levels are given in PROC-BRG-01 and PROC-SNS-01. No absolute alarm limits are defined; diagnosis uses deviation from the baseline.",
+      "source_title": "Baseline Data and Operating Reference - Conveyor 2 Drive",
+      "source_section": "4. Severity levels (baseline-relative)",
+      "page": null,
+      "relevance_score": 0.476
+    }
+  ]
+}
