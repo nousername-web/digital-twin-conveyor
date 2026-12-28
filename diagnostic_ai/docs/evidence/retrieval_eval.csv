@@ -1,0 +1,11 @@
+group,query,expected_doc,expected_section,top1_doc,top3_doc,section_in_top3,citations_valid,no_labels,best_score
+S1,vibration is rising and motor temperature is creeping up,DOC-001,2.,False,True,True,True,True,0.52
+S1,"vibration_rms increasing, motor_temp rising, motor_current slightly higher",DOC-001,2.,True,True,True,True,True,0.505
+S1,"vibration about three times normal with temperature and current rising, how severe is it",DOC-001,4.,True,True,True,True,True,0.53
+S1,what inspection should be done when vibration and motor temperature keep rising together,DOC-001,5.,False,True,True,True,True,0.619
+S2,only motor temperature drifts while vibration and current stay at baseline,DOC-002,2.,True,True,True,True,True,0.634
+S2,motor_temp reading is high but all other signals are normal,DOC-002,2.,True,True,True,True,True,0.583
+S2,"temperature reading is high, should the machine be shut down",DOC-002,5.,True,True,True,True,True,0.554
+S2,how do I verify the temperature measurement against a second reference,DOC-002,5.,True,True,True,True,True,0.603
+S0,"all signals are within the normal envelope, no fault",DOC-003,2.,True,True,True,True,True,0.423
+S0,what are the normal values and noise of the signals,DOC-004,2.,True,True,True,True,True,0.55
